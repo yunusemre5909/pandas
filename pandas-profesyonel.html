@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandas | Doğanın Sessiz Devleri</title>
+
+    <style>
+        :root {
+            --dark: #172019;
+            --green: #3d6b4f;
+            --light-green: #e8f1e9;
+            --cream: #f7f5ef;
+            --white: #ffffff;
+            --text: #263129;
+            --muted: #66736a;
+            --shadow: 0 18px 45px rgba(23, 32, 25, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(23, 32, 25, 0.08);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--green);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 130px 8% 80px;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(10, 18, 12, 0.78), rgba(10, 18, 12, 0.22)),
+                url("https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=1800&q=85")
+                center/cover;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 50px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(52px, 8vw, 92px);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .hero p {
+            max-width: 620px;
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 25px;
+            background: white;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        section {
+            padding: 105px 8%;
+        }
+
+        .section-heading {
+            max-width: 800px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .section-heading span {
+            color: var(--green);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 13px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.1;
+            margin: 12px 0 18px;
+            color: var(--dark);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        .danger-section {
+            background: var(--light-green);
+        }
+
+        .danger-box {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .danger-box h3 {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .danger-box p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .danger-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            list-style: none;
+        }
+
+        .danger-list li {
+            background: var(--light-green);
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .gallery {
+            background: white;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            min-height: 260px;
+            border-radius: 22px;
+            background: #ddd;
+        }
+
+        .gallery-item.large {
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-label {
+            position: absolute;
+            left: 18px;
+            bottom: 18px;
+            background: rgba(0,0,0,0.65);
+            color: white;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .more-info {
+            max-width: 1100px;
+            margin: 45px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .info-panel {
+            background: var(--cream);
+            padding: 30px;
+            border-radius: 22px;
+        }
+
+        .info-panel h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .info-panel p {
+            color: var(--muted);
+        }
+
+        .contact {
+            background: var(--dark);
+            color: white;
+        }
+
+        .contact .section-heading h2 {
+            color: white;
+        }
+
+        .contact .section-heading p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .contact-grid {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 28px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .contact-card h3 {
+            margin: 10px 0;
+        }
+
+        .contact-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #0e150f;
+            color: rgba(255,255,255,0.65);
+            font-size: 14px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 800px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            nav {
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            section {
+                padding: 75px 5%;
+            }
+
+            .info-cards,
+            .gallery-grid,
+            .contact-grid,
+            .more-info {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.large {
+                grid-row: auto;
+            }
+
+            .danger-list {
+                grid-template-columns: 1fr;
+            }
+
+            .danger-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🐼 Pandas</div>
+
+        <nav>
+            <a href="#hakkinda">Hakkında</a>
+            <a href="#tehlike">Tehditler</a>
+            <a href="#galeri">Galeri</a>
+            <a href="#iletisim">İletişim</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">Panda Dünyasını Keşfet</span>
+
+            <h1>Doğanın sessiz devleri.</h1>
+
+            <p>
+                Pandaların yaşamını, davranışlarını, doğal yaşam alanlarını ve
+                korunmaları için neden önemli olduklarını keşfet.
+            </p>
+
+            <a href="#hakkinda" class="button">Keşfetmeye Başla →</a>
+        </div>
+    </section>
+
+    <section id="hakkinda">
+        <div class="section-heading">
+            <span>01 — Panda Hakkında</span>
+            <h2>Siyah-beyaz görünüşün arkasında büyüleyici bir dünya var.</h2>
+            <p>
+                Dev pandalar, Çin'in dağlık bambu ormanlarında yaşayan özel canlılardır.
+                Günlük yaşamlarının büyük bir bölümü yiyecek aramak ve bambu tüketmekle geçer.
+            </p>
+        </div>
+
+        <div class="info-cards">
+            <div class="card">
+                <div class="icon">🎋</div>
+                <h3>Bambu ile Beslenirler</h3>
+                <p>
+                    Pandaların beslenmesinin büyük kısmını bambu oluşturur.
+                    Bu nedenle sağlıklı bambu ormanları onlar için hayati önem taşır.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🏔️</div>
+                <h3>Dağ Ormanlarında Yaşarlar</h3>
+                <p>
+                    Pandalar çoğunlukla Çin'in serin, yüksek ve bambu bakımından zengin
+                    dağlık bölgelerinde yaşar.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🐾</div>
+                <h3>Genellikle Yalnızdırlar</h3>
+                <p>
+                    Yetişkin pandalar çoğunlukla yalnız yaşar ve kendi yaşam alanlarını
+                    korumayı tercih eder.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="danger-section" id="tehlike">
+        <div class="section-heading">
+            <span>02 — Koruma</span>
+            <h2>Pandalar tehlikeli mi?</h2>
+            <p>
+                Pandalar genellikle sakin hayvanlardır. Ancak yine de güçlü çeneleri,
+                keskin pençeleri ve büyük gövdeleri vardır. Bu yüzden vahşi doğada
+                onlara yaklaşmak güvenli değildir.
+            </p>
+        </div>
+
+        <div class="danger-box">
+            <h3>İnsanlar için tehlikeli olabilir mi?</h3>
+
+            <p>
+                Evet, özellikle kendilerini tehdit altında hissederlerse veya
+                yavrularını korumaya çalışırlarsa saldırabilirler. Ancak pandalar
+                genellikle insanlarla kavga arayan hayvanlar değildir.
+            </p>
+
+            <ul class="danger-list">
+                <li>🛡️ Genellikle sakin davranırlar</li>
+                <li>🐾 Güçlü pençelere sahiptirler</li>
+                <li>🦷 Çok güçlü çeneleri vardır</li>
+                <li>🚫 Vahşi pandalara yaklaşılmamalıdır</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <span>03 — Nesillerini Koruyalım</span>
+            <h2>Neden korunmaları gerekiyor?</h2>
+            <p>
+                Pandaların yaşam alanlarının azalması ve bambu ormanlarının zarar görmesi,
+                geçmişte panda nüfusunu ciddi şekilde etkiledi.
+            </p>
+        </div>
+
+        <div class="info-cards">
+            <div class="card">
+                <div class="icon">🌳</div>
+                <h3>Yaşam Alanı Kaybı</h3>
+                <p>
+                    Ormanların azalması pandaların yiyecek ve güvenli yaşam alanı bulmasını zorlaştırır.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🎋</div>
+                <h3>Bambu Ormanları</h3>
+                <p>
+                    Bambu ormanlarının korunması, pandaların hayatta kalması için çok önemlidir.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🛡️</div>
+                <h3>Koruma Çalışmaları</h3>
+                <p>
+                    Doğa koruma alanları ve bilinçlendirme çalışmaları pandaların korunmasına yardımcı olur.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="galeri">
+        <div class="section-heading">
+            <span>04 — Galeri</span>
+            <h2>Pandaların dünyasına göz at.</h2>
+            <p>
+                Pandaları doğal yaşam alanlarında, bambu ormanlarında ve günlük yaşamları sırasında keşfet.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=1000&q=85" alt="Panda">
+                <span class="gallery-label">Dev Panda</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=900&q=85" alt="Bambu ormanı">
+                <span class="gallery-label">Doğal Yaşam</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1525382455947-f319bc05fb26?auto=format&fit=crop&w=900&q=85" alt="Yeşil doğa">
+                <span class="gallery-label">Yaşam Alanları</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1519066629447-267fffa62d4b?auto=format&fit=crop&w=900&q=85" alt="Orman">
+                <span class="gallery-label">Bambu Ormanları</span>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1473445361085-b9a07f55608b?auto=format&fit=crop&w=900&q=85" alt="Dağlık orman">
+                <span class="gallery-label">Doğanın İçinde</span>
+            </div>
+        </div>
+
+        <div class="more-info">
+            <div class="info-panel">
+                <h3>🌿 Pandaların yaşam alanları</h3>
+                <p>
+                    Pandalar, bambu bakımından zengin dağlık ormanları tercih eder.
+                    Bu alanlar onlara yiyecek, saklanma ve dinlenme imkânı sağlar.
+                </p>
+            </div>
+
+            <div class="info-panel">
+                <h3>🐼 Daha fazla keşfet</h3>
+                <p>
+                    Galerideki fotoğraflara bakarak pandaların yaşadığı doğal ortamı
+                    ve onların hayatındaki bambu ormanlarının önemini keşfedebilirsin.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="iletisim">
+        <div class="section-heading">
+            <span>05 — İletişim</span>
+            <h2>Bir hata mı gördün?</h2>
+            <p>
+                Sitede yanlış bilgi, çalışmayan bir bağlantı veya geliştirilmesi
+                gereken bir bölüm fark edersen bize bildirebilirsin.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon">📧</div>
+                <h3>E-posta</h3>
+                <p>pandas@ornek.com</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">⚠️</div>
+                <h3>Şikayet & Hata Bildir</h3>
+                <p>Yanlış bilgi veya sorunları bize bildirebilirsin.</p>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon">💡</div>
+                <h3>Öneri Gönder</h3>
+                <p>Siteye eklenmesini istediğin fikirleri paylaşabilirsin.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>🐼 Pandas — Pandaları ve doğayı koruyalım.</p>
+        <p style="margin-top: 8px;">Bilgi, merak ve doğa sevgisiyle hazırlanmıştır.</p>
+    </footer>
+
+</body>
+</html>
